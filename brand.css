@@ -1,5 +1,5 @@
 /*!
- * Uplands brand kit · brand.css · v1.1.0
+ * Uplands brand kit · brand.css · v1.2.0
  * The International School of Penang (Uplands)
  * Shared colours, type and components for Uplands web apps.
  * Usage: <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css">
@@ -8,6 +8,9 @@
  *         errors, text areas, empty states, status badges, danger button,
  *         hover table rows. Additions only: no v1.0.0 rule changed
  *         (disabled fields now also look greyed out).
+ * v1.2.0: filled vs still-to-fill fields, folding cards, "what happens" box,
+ *         numbered step cards, confirm box, search-as-you-type picker and
+ *         live values. Additions only: no v1.1.0 rule changed.
  */
 @import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap");
 
@@ -338,3 +341,121 @@
 @media (prefers-reduced-motion: reduce) {
   .ul-app * { transition: none !important; animation: none !important; }
 }
+
+/* ═════════════════════════ v1.2.0 additions ═════════════════════════
+ * Everything below is new in 1.2. No rule above this line changed, so an app
+ * only looks different where it starts using one of these classes.
+ * All copied from patterns proven in the HR System and the Staff Account
+ * Provisioning portal (Dec 2026).
+ */
+
+/* ───────────────────────── Filled vs still-to-fill fields (v1.2) ───────────────────────── */
+/* Filled boxes stay plain white. Empty boxes stand out, so people see at a glance what is left.
+ * Add with a few lines of script after every change (see the brand kit doc):
+ *   required and empty  → class is-need   (amber)
+ *   optional and empty  → class is-blank  (dashed grey)
+ * Works on ul-input, ul-select and ul-textarea. Never on disabled or read-only boxes. */
+.ul-input.is-need, .ul-select.is-need, .ul-textarea.is-need {
+  background: var(--ul-warning-tint);
+  border-color: var(--ul-warning-border);
+}
+.ul-input.is-blank, .ul-select.is-blank, .ul-textarea.is-blank {
+  background: var(--ul-page);
+  border-style: dashed;
+}
+/* A small key above the form: <div class="ul-legend"><span><i class="ul-legend__need"></i>Required, still empty</span>… */
+.ul-legend { display: flex; gap: var(--ul-space-3); flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--ul-muted); }
+.ul-legend i { display: inline-block; width: 22px; height: 12px; border-radius: 4px; border: 1px solid var(--ul-border); vertical-align: middle; margin-right: 4px; background: var(--ul-surface); }
+.ul-legend .ul-legend__need { background: var(--ul-warning-tint); border-color: var(--ul-warning-border); }
+.ul-legend .ul-legend__blank { background: var(--ul-page); border-style: dashed; }
+
+/* ───────────────────────── Folding cards (v1.2) ───────────────────────── */
+/* A card that folds to one line, with a short summary shown only while it is folded.
+ * <details class="ul-card ul-fold">
+ *   <summary class="ul-card__header ul-fold__head"><b>Title</b><span class="ul-fold__note">detail</span>
+ *     <span class="ul-fold__summary">3 of 7 steps done</span></summary>
+ *   …card body…
+ * </details>
+ * Add the attribute open to show it unfolded. Pair with "Open all" / "Close all" buttons for long lists. */
+.ul-fold { margin-bottom: var(--ul-space-3); }
+.ul-fold > .ul-fold__head { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.ul-fold > .ul-fold__head::-webkit-details-marker { display: none; }
+.ul-fold > .ul-fold__head::before { content: "\25B8"; display: inline-block; color: var(--ul-muted); transition: transform .15s; }
+.ul-fold[open] > .ul-fold__head::before { transform: rotate(90deg); }
+.ul-fold__note { font-size: 13px; color: var(--ul-muted); }
+.ul-fold__summary { flex-basis: 100%; margin-left: 22px; font-size: 13px; color: var(--ul-muted); }
+.ul-fold[open] .ul-fold__summary { display: none; }
+
+/* ───────────────────────── "What happens" box (v1.2) ───────────────────────── */
+/* Says what a button will do before anyone clicks it. Calm grey, not a warning.
+ * <div class="ul-explain"><b>What happens</b><ol><li>…</li></ol><p>Small print.</p></div> */
+.ul-explain { padding: 10px 14px; background: var(--ul-page); border: 1px solid var(--ul-divider); border-radius: var(--ul-radius-sm); font-size: 13px; color: var(--ul-text); }
+.ul-explain > b { display: block; margin-bottom: 4px; color: var(--ul-ink); }
+.ul-explain ol, .ul-explain ul { margin: 0; padding-left: 20px; }
+.ul-explain li { margin: 2px 0; }
+.ul-explain p { margin: 6px 0 0; color: var(--ul-muted); }
+
+/* ───────────────────────── Numbered step cards (v1.2) ───────────────────────── */
+/* For a few separate jobs on one page (e.g. 1 last day, 2 never started, 3 a year later).
+ * <div class="ul-card ul-step ul-step--danger">
+ *   <div class="ul-step__head"><span class="ul-step__num">2</span>
+ *     <div><div class="ul-step__title">Never started</div><div class="ul-step__when">When: …</div></div></div>
+ *   …
+ * </div>
+ * Plain ul-step is green. Add ul-step--warning (amber) or ul-step--danger (red) only when the job is risky. */
+.ul-step { border-left: 6px solid var(--ul-green); }
+.ul-step--warning { border-left-color: var(--ul-warning-text); }
+.ul-step--danger { border-left-color: var(--ul-danger-text); }
+.ul-step__head { display: flex; gap: var(--ul-space-3); align-items: flex-start; }
+.ul-step__num { flex: 0 0 30px; height: 30px; border-radius: 50%; background: var(--ul-green); color: #FFFFFF; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+.ul-step--warning .ul-step__num { background: var(--ul-warning-text); }
+.ul-step--danger .ul-step__num { background: var(--ul-danger-text); }
+.ul-step__title { font-size: 17px; font-weight: 700; color: var(--ul-ink); }
+.ul-step--danger .ul-step__title { color: var(--ul-danger-text); }
+.ul-step__when { font-size: 13px; color: var(--ul-text); margin-top: 2px; }
+
+/* ───────────────────────── Confirm box (v1.2) ───────────────────────── */
+/* A pop-up that lists exactly what will happen before anything is done.
+ * Rules: Cancel is the default (focused first); Escape or clicking outside cancels;
+ * for anything that can't be undone, the OK button stays disabled until a box is ticked
+ * or the email is typed again. Script for it is in the brand kit doc.
+ * <div class="ul-backdrop" hidden></div>
+ * <div class="ul-dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" hidden>
+ *   <div class="ul-dialog__header"><b id="dlgTitle">Delete …?</b></div>
+ *   <div class="ul-dialog__body"><ol><li>…</li></ol></div>
+ *   <div class="ul-dialog__foot"><button class="ul-btn ul-btn--outline">Cancel</button>
+ *     <button class="ul-btn ul-btn--danger">Delete</button></div>
+ * </div> */
+.ul-backdrop { position: fixed; inset: 0; background: rgba(30, 40, 35, 0.35); z-index: 30; }
+.ul-dialog { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(560px, 94vw); max-height: 90vh; overflow-y: auto; box-sizing: border-box;
+  background: var(--ul-surface); border: 1px solid var(--ul-border); border-radius: var(--ul-radius-lg); box-shadow: var(--ul-shadow-card); z-index: 31; color: var(--ul-ink); }
+.ul-dialog[hidden], .ul-backdrop[hidden] { display: none; }
+.ul-dialog__header { padding: var(--ul-space-4) var(--ul-space-5); border-bottom: 1px solid var(--ul-divider); font-size: 16px; }
+.ul-dialog__body { padding: var(--ul-space-3) var(--ul-space-5); font-size: 14px; }
+.ul-dialog__body ol, .ul-dialog__body ul { margin: 8px 0 0; padding-left: 20px; }
+.ul-dialog__body li { margin: 6px 0; }
+.ul-dialog__body .ul-input { width: 100%; }
+.ul-dialog__check { display: flex; gap: 8px; align-items: flex-start; margin-top: var(--ul-space-3); }
+.ul-dialog__foot { display: flex; justify-content: flex-end; gap: var(--ul-space-2); padding: var(--ul-space-3) var(--ul-space-5); border-top: 1px solid var(--ul-divider); }
+
+/* ───────────────────────── Search-as-you-type picker (v1.2) ───────────────────────── */
+/* For choosing one person or item from a long list. Type, then pick from the list under the box.
+ * <div class="ul-pick"><input class="ul-input" role="combobox" aria-expanded="true" aria-controls="pickList">
+ *   <ul class="ul-pick__list" id="pickList" role="listbox">
+ *     <li role="option" class="is-active"><b>Name</b><span class="ul-fold__note">email</span></li>
+ *     <li class="ul-pick__empty">No match</li></ul></div>
+ * Arrow keys move is-active, Enter picks, Escape closes. */
+.ul-pick { position: relative; }
+.ul-pick > .ul-input { width: 100%; }
+.ul-pick__list { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 20; margin: 0; padding: 4px 0; list-style: none;
+  background: var(--ul-surface); border: 1px solid var(--ul-border); border-radius: var(--ul-radius-lg); box-shadow: var(--ul-shadow-card); max-height: 320px; overflow-y: auto; }
+.ul-pick__list[hidden] { display: none; }
+.ul-pick__list li { padding: 8px 12px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.ul-pick__list li.is-active, .ul-pick__list li:hover { background: var(--ul-page); }
+.ul-pick__list li.ul-pick__empty { cursor: default; color: var(--ul-muted); }
+.ul-pick__list li.ul-pick__empty:hover { background: none; }
+
+/* ───────────────────────── Live values (v1.2) ───────────────────────── */
+/* A value read live from Google, Microsoft or a sheet, shown inside normal text:
+ * "spanning-backup@ has <span class="ul-live">167 people</span> now". Green, not bold. */
+.ul-live { color: var(--ul-green-dark); }

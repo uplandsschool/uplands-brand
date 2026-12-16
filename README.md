@@ -4,7 +4,7 @@ Shared branding for web apps at **The International School of Penang (Uplands)**
 
 > **Uplands** · *Respect for Self. Respect for Others.*
 
-Current version: **1.1.0** (see [Changes](#changes)).
+Current version: **1.2.0** (see [Changes](#changes)).
 
 ---
 
@@ -13,7 +13,7 @@ Current version: **1.1.0** (see [Changes](#changes)).
 Add one line inside `<head>`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css?v=1.1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css?v=1.2.0">
 ```
 
 Keep `@1` so small fixes arrive automatically. The `?v=` number makes browsers fetch a fresh copy instead of an old saved one. **When your app starts using classes or colours from a newer kit version, change the `?v=` number in your link to that version.**
@@ -32,8 +32,8 @@ The crest:
 
 | Link ends with | What you get | Use for |
 |---|---|---|
-| `@1/brand.css?v=1.1.0` | The latest **1.x** release, picked up automatically | Most sites |
-| `@1.1.0/brand.css` | Exactly version 1.1.0, never changes | Sites that must never change by surprise |
+| `@1/brand.css?v=1.2.0` | The latest **1.x** release, picked up automatically | Most sites |
+| `@1.2.0/brand.css` | Exactly version 1.2.0, never changes | Sites that must never change by surprise |
 
 A **2.0.0** release is only used by sites that switch their link to `@2`, so breaking changes never reach a site unannounced.
 
@@ -107,6 +107,14 @@ Always say the state in words ("Saved", "Heavy week", "Couldn't save"). Colour b
 | `ul-table--hover`, `--striped`, `--compact` *(1.1)* | Optional table extras |
 | `ul-load`, `ul-load--1`, `--2`, `--heavy`, `--very-heavy` | Weekly load blocks |
 | `ul-motto`, `ul-footer`, `ul-sidebar__footer` | Motto and footer lines |
+| `is-need`, `is-blank` on a field *(1.2)* | Still to fill: amber if required, dashed grey if optional. Filled boxes stay white |
+| `ul-legend`, `ul-legend__need`, `ul-legend__blank` *(1.2)* | Small key that explains the field colours |
+| `ul-fold`, `ul-fold__head`, `ul-fold__note`, `ul-fold__summary` *(1.2)* | Card that folds to one line (on `<details>`) |
+| `ul-explain` *(1.2)* | Grey "What happens" box: says what a button will do before it's clicked |
+| `ul-step`, `ul-step--warning`, `ul-step--danger`, `ul-step__head`, `__num`, `__title`, `__when` *(1.2)* | Numbered job card with a coloured strip on the left |
+| `ul-dialog`, `ul-dialog__header`, `__body`, `__check`, `__foot`, `ul-backdrop` *(1.2)* | Confirm box. Cancel is the default; risky actions need a tick or the email typed |
+| `ul-pick`, `ul-pick__list`, `ul-pick__empty` *(1.2)* | Search-as-you-type picker |
+| `ul-live` *(1.2)* | A live value from Google or a sheet inside normal text (green, not bold) |
 
 Example sidebar header:
 
@@ -167,6 +175,20 @@ Why the `?v=` number matters: browsers keep their own copy of brand.css for up t
 - Keep changes in `brand.css` backwards-compatible within a major version (1.x).
 
 ## Changes
+
+### 1.2.0 (December 2026)
+
+Additions only; no 1.1.0 rule changed, so existing pages look exactly the same. Taken from patterns proven in the HR System and the Staff Account Provisioning portal.
+
+- Filled vs still-to-fill fields: `is-need`, `is-blank`, and the `ul-legend` key.
+- Folding cards: `ul-fold`.
+- "What happens" box: `ul-explain`.
+- Numbered step cards: `ul-step` with `--warning` and `--danger`.
+- Confirm box: `ul-dialog` and `ul-backdrop`.
+- Search-as-you-type picker: `ul-pick`.
+- Live values: `ul-live`.
+
+The script for the field colours, the confirm box and the picker is in the Uplands Brand Kit Google Doc.
 
 ### 1.1.0 (October 2026)
 
