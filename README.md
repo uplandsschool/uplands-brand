@@ -4,7 +4,7 @@ Shared branding for web apps at **The International School of Penang (Uplands)**
 
 > **Uplands** · *Respect for Self. Respect for Others.*
 
-Current version: **1.2.0** (see [Changes](#changes)).
+Current version: **1.3.0** (see [Changes](#changes)).
 
 ---
 
@@ -13,7 +13,7 @@ Current version: **1.2.0** (see [Changes](#changes)).
 Add one line inside `<head>`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css?v=1.2.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css?v=1.3.0">
 ```
 
 Keep `@1` so small fixes arrive automatically. The `?v=` number makes browsers fetch a fresh copy instead of an old saved one. **When your app starts using classes or colours from a newer kit version, change the `?v=` number in your link to that version.**
@@ -32,8 +32,8 @@ The crest:
 
 | Link ends with | What you get | Use for |
 |---|---|---|
-| `@1/brand.css?v=1.2.0` | The latest **1.x** release, picked up automatically | Most sites |
-| `@1.2.0/brand.css` | Exactly version 1.2.0, never changes | Sites that must never change by surprise |
+| `@1/brand.css?v=1.3.0` | The latest **1.x** release, picked up automatically | Most sites |
+| `@1.3.0/brand.css` | Exactly version 1.3.0, never changes | Sites that must never change by surprise |
 
 A **2.0.0** release is only used by sites that switch their link to `@2`, so breaking changes never reach a site unannounced.
 
@@ -145,6 +145,31 @@ Example notice and form field *(1.1)*:
 
 Use `role="alert"` on a notice only for errors the person must act on; use `role="status"` for everything else.
 
+### App menu and behaviour script *(1.3)*
+
+For apps with a side menu like the Account Management portal: groups that fold, red counts, shrink to icons, a phone "Menu" button, a two-sided switch (e.g. Staff | Students), a Privacy switch and dashboard count cards. Add the script once at the end of `<body>`:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/ui.js?v=1.3.0"></script>
+<script>UL.init({ app: 'myapp' }); UL.setActive('home'); UL.setCounts({ applied: 3 });</script>
+```
+
+| Class | What it is |
+|---|---|
+| `ul-side-top`, `ul-side-toggle`, `ul-nav-toggle`, `ul-icon-btn` | Sidebar top row: brand, shrink button (`data-ul-shrink`), phone Menu button (`data-ul-navopen`) |
+| `ul-nav--soft` | Soft green band for the current page (instead of the solid gradient) |
+| `ul-nav__ico`, `ul-nav__label`, `ul-nav__count` | Icon, label and red count inside a menu item (`data-ul-view`, count `data-ul-count`) |
+| `ul-nav-sec`, `ul-nav-items` | Folding group header (`data-ul-fold="g"`) and its items (`data-ul-group="g"`) |
+| `ul-ws`, `ul-ws--top`, `ul-ws__count` | Switch between sides of an app, e.g. Staff \| Students (`data-ul-wsbtn`); anything with `data-ul-ws="side"` shows only on that side. Put it in the top bar with `ul-ws--top` (any number of sides) |
+| `ul-privacy-switch` | Privacy on/off (`data-ul-privacy`); blurs `.ul-pv` |
+| `ul-dialog--wide`, `ul-steps-cols`, `ul-track`, `ul-tstep`, `ul-tag` | Help panel: numbered steps with the page they happen on |
+| `ul-tiles`, `ul-tile` (`is-todo`, `is-zero`, `is-check`) | Dashboard count cards |
+| `ul-shell--float`, `ul-topbar__title`, `ul-page-note` | Floating layout like the CRM: rounded menu panel on the grey page, no white top bar, page title in the top bar, one-line page note |
+| `ul-table--hover-tint` | Clearer row hover for long lists (1.1's `ul-table--hover` is very light) |
+| `ul-sr-only` | Text for screen readers only |
+
+ui.js keeps only menu shrink, side and privacy on/off in the browser (localStorage). No personal data, no network calls.
+
 ## Crest and wording
 
 - Files: `logo/uplands-crest.png` (full size), `uplands-crest-256.png` and `uplands-crest-128.png` (solid green, crisp at small sizes).
@@ -163,6 +188,7 @@ If your app needs a colour or component the kit doesn't have, don't invent one i
 2. Go to **Releases → Draft a new release**, create a tag such as `v1.2.0` (small changes) or `v2.0.0` (changes that could break existing pages), and publish it.
 3. **Purge the CDN. Don't skip this:** jsDelivr caches the `@1` range and keeps serving the old version after a new tag. Open this in a browser and check it says `"status": "finished"`:
    `https://purge.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css`
+   and `https://purge.jsdelivr.net/gh/uplandsschool/uplands-brand@1/ui.js`
    Do the same for every other file that changed, for example `https://purge.jsdelivr.net/gh/uplandsschool/uplands-brand@1/logo/uplands-crest-128.png`.
 4. **Check it's live:** open `https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css` and confirm line 2 shows the new version number. If not, wait a few minutes and purge again.
 5. **Update the `?v=` number** in the README, the Uplands Brand Kit Google Doc and the branding snippet, so new apps start on the new version. Existing apps change their own `?v=` number when they start using the new classes or colours.
@@ -175,6 +201,20 @@ Why the `?v=` number matters: browsers keep their own copy of brand.css for up t
 - Keep changes in `brand.css` backwards-compatible within a major version (1.x).
 
 ## Changes
+
+### 1.3.0 (December 2026)
+
+Additions only; no 1.2.0 rule changed, so existing pages look exactly the same. Taken from the Account Management portal (Dec 2026).
+
+- New `ui.js`: menu folding, shrink to icons, phone menu, two-sided switch, privacy switch, counts.
+- Menu: `ul-side-top`, `ul-side-toggle`, `ul-nav-toggle`, `ul-icon-btn`, `ul-nav--soft`, `ul-nav__ico`, `ul-nav__label`, `ul-nav__count`, `ul-nav-sec`, `ul-nav-items`.
+- Switch between sides of an app: `ul-ws`, and `ul-ws--top` for the top bar (any number of sides).
+- Privacy: `ul-privacy-switch`, `ul-pv`.
+- Help steps: `ul-dialog--wide`, `ul-steps-cols`, `ul-track`, `ul-tstep`, `ul-tag`.
+- Dashboard cards: `ul-tiles`, `ul-tile`.
+- Clearer row hover: `ul-table--hover-tint`.
+- Floating layout: `ul-shell--float`, `ul-topbar__title`, `ul-page-note`.
+- Release: purge both `brand.css` and `ui.js`.
 
 ### 1.2.0 (December 2026)
 

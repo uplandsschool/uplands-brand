@@ -1,5 +1,5 @@
 /*!
- * Uplands brand kit · brand.css · v1.2.0
+ * Uplands brand kit · brand.css · v1.3.0
  * The International School of Penang (Uplands)
  * Shared colours, type and components for Uplands web apps.
  * Usage: <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css">
@@ -459,3 +459,166 @@
 /* A value read live from Google, Microsoft or a sheet, shown inside normal text:
  * "spanning-backup@ has <span class="ul-live">167 people</span> now". Green, not bold. */
 .ul-live { color: var(--ul-green-dark); }
+
+/* ═════════════════════════ v1.3 additions: app menu, workspace switch, privacy, help steps, count cards ═════════════════════════
+ * Additions only: no 1.0–1.2 rule is changed. Behaviour (folding, shrink, phone menu, privacy) comes from ui.js (same repo, @1).
+ * First used in the Account Management portal (Dec 2026). */
+
+/* ───────────────────────── Sidebar top row (v1.3) ─────────────────────────
+ * <div class="ul-side-top"><div class="ul-brand">…</div>
+ *   <button class="ul-icon-btn ul-side-toggle" data-ul-shrink aria-label="Shrink menu">«</button>
+ *   <button class="ul-nav-toggle" data-ul-navopen aria-expanded="false">☰ Menu</button></div> */
+.ul-side-top { display: flex; align-items: center; gap: 6px; padding-right: var(--ul-space-3); }
+.ul-side-top .ul-brand { flex: 1 1 auto; min-width: 0; }
+.ul-icon-btn { display: grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; border: 0; background: none; border-radius: 10px; color: var(--ul-muted); cursor: pointer; }
+.ul-icon-btn:hover { background: var(--ul-tint); color: var(--ul-ink); }
+.ul-side-toggle svg { transition: transform .18s; }
+.ul-nav-toggle { display: none; }
+
+/* ───────────────────────── Menu groups, icons and counts (v1.3) ─────────────────────────
+ * <nav class="ul-nav ul-nav--soft">
+ *   <button class="ul-nav__item is-active"><span class="ul-nav__ico">svg</span><span class="ul-nav__label">Dashboard</span></button>
+ *   <button class="ul-nav-sec" data-ul-fold="staff">Staff <span class="ul-nav-sec__count">3</span><span class="ul-nav-sec__chev">svg</span></button>
+ *   <div class="ul-nav-items" data-ul-group="staff">
+ *     <button class="ul-nav__item">…<span class="ul-nav__count">2</span></button></div></nav>
+ * ui.js opens only the group holding the current page; the group's red count shows only while it is folded. */
+.ul-nav--soft .ul-nav__item { width: 100%; box-sizing: border-box; }
+.ul-nav--soft .ul-nav__item.is-active, .ul-nav--soft .ul-nav__item[aria-current="page"],
+.ul-nav--soft .ul-nav__item.is-active:hover { background: var(--ul-mist); color: var(--ul-green-dark); box-shadow: none; }
+.ul-nav__item:focus-visible { outline: 2px solid var(--ul-green); outline-offset: 1px; }
+.ul-nav__ico { width: 24px; height: 24px; display: inline-grid; place-items: center; border-radius: 7px; flex: none; }
+.ul-nav__ico svg { width: 18px; height: 18px; }
+.ul-nav--soft .ul-nav__item.is-active .ul-nav__ico { background: var(--ul-green); color: #FFFFFF; }
+.ul-nav__count, .ul-nav-sec__count, .ul-ws__count { font-size: 11.5px; font-weight: 700; padding: 0 7px; border-radius: var(--ul-radius-pill); background: var(--ul-danger-tint); color: var(--ul-danger-text); font-variant-numeric: tabular-nums; }
+.ul-nav__count { margin-left: auto; }
+.ul-nav__count:empty, .ul-nav-sec__count:empty, .ul-ws__count:empty { display: none; }
+.ul-nav-sec { display: flex; align-items: center; gap: 6px; width: 100%; margin: 10px 0 2px; padding: 8px 12px 4px; border: 0; background: none; cursor: pointer;
+  font: 600 13px var(--ul-font-sans); color: var(--ul-muted); text-align: left; border-radius: var(--ul-radius-sm); }
+.ul-nav-sec:hover { color: var(--ul-ink); }
+.ul-nav-sec__chev { margin-left: auto; display: inline-flex; transition: transform .15s; opacity: .7; }
+.ul-nav-sec.is-folded .ul-nav-sec__chev { transform: rotate(-90deg); }
+.ul-nav-sec:not(.is-folded) .ul-nav-sec__count { display: none; }
+.ul-nav-sec.is-folded.has-active { color: var(--ul-green); }
+.ul-nav-sec.is-folded.has-active::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ul-green); flex: none; margin-left: -2px; }
+.ul-nav-items.is-folded { display: none; }
+
+/* ───────────────────────── Workspace switch (v1.3) ─────────────────────────
+ * Two (or more) sides of one app, e.g. Staff | Students. Anything with data-ul-ws="students" shows only on that side.
+ * <div class="ul-ws"><button class="is-on" data-ul-wsbtn="staff">Staff <span class="ul-ws__count"></span></button>
+ *   <button data-ul-wsbtn="students"><span class="ul-nav__label">Students</span> <span class="ul-ws__count">5</span></button></div> */
+.ul-ws { display: flex; gap: 4px; margin: 10px var(--ul-space-4) 4px; padding: 4px; border-radius: var(--ul-radius); background: var(--ul-page); border: 1px solid var(--ul-border); }
+.ul-ws button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 6px; border: 0; border-radius: 9px; background: none;
+  font: 600 14px var(--ul-font-sans); color: var(--ul-muted); cursor: pointer; }
+.ul-ws button.is-on { background: var(--ul-surface); color: var(--ul-green); box-shadow: 0 1px 3px rgba(15, 23, 42, .12); }
+.ul-ws button.is-on .ul-ws__count { display: none; }
+.ul-ws-off { display: none !important; }
+/* Top-bar version (recommended): sits at the left of .ul-topbar, any number of sides (3 or 4 is fine), buttons keep their width.
+ * <div class="ul-topbar"><div class="ul-ws ul-ws--top" role="group" aria-label="Work on">…buttons…</div><div style="margin-left:auto">…</div></div> */
+.ul-ws--top { display: inline-flex; margin: 0 0 0 auto; background: var(--ul-surface); border: 0; border-radius: var(--ul-radius-pill); box-shadow: 0 2px 10px rgba(30, 60, 45, .08); }
+.ul-ws--top button { flex: none; padding: 6px 14px; border-radius: var(--ul-radius-pill); }
+.ul-ws--top button.is-on { background: var(--ul-mist); color: var(--ul-green-dark); box-shadow: none; }
+@media (max-width: 980px) { .ul-sidebar .ul-ws--top, .ul-ws--top { display: inline-flex; flex-wrap: wrap; } }
+
+/* ───────────────────────── Shrink to icons and phone menu (v1.3) ─────────────────────────
+ * ui.js puts class ul-side-mini on <body> (remembered per browser); under 980px the menu becomes a "Menu" button (body.ul-nav-open). */
+.ul-sidebar { transition: width .18s ease; }
+@media (min-width: 981px) {
+  body.ul-side-mini .ul-sidebar { width: 76px; }
+  body.ul-side-mini .ul-brand__text, body.ul-side-mini .ul-nav__label, body.ul-side-mini .ul-nav-sec, body.ul-side-mini .ul-sidebar__footer { display: none; }
+  body.ul-side-mini .ul-side-top { flex-direction: column; padding-right: 0; }
+  body.ul-side-mini .ul-brand { padding: 4px 0; justify-content: center; border-bottom: 0; }
+  body.ul-side-mini .ul-nav { padding: 0 8px; }
+  body.ul-side-mini .ul-nav-items, body.ul-side-mini .ul-nav-items.is-folded { display: block; border-top: 1px solid var(--ul-divider); margin-top: 6px; padding-top: 6px; }
+  body.ul-side-mini .ul-nav__item { justify-content: center; padding-left: 0; padding-right: 0; position: relative; }
+  body.ul-side-mini .ul-nav__count { position: absolute; top: 0; right: 2px; padding: 0 4px; font-size: 10px; }
+  body.ul-side-mini .ul-side-toggle svg { transform: rotate(180deg); }
+  body.ul-side-mini .ul-ws { flex-direction: column; margin: 10px 8px 4px; }
+}
+@media (max-width: 980px) {
+  .ul-shell { flex-direction: column; }
+  .ul-sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--ul-border); gap: 0; padding: var(--ul-space-3) 0; }
+  .ul-side-toggle, .ul-sidebar__footer { display: none; }
+  .ul-nav-toggle { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; border: 1px solid var(--ul-border); background: none; border-radius: 10px; padding: 6px 10px; font: 500 14px var(--ul-font-sans); cursor: pointer; }
+  .ul-brand { border-bottom: 0; padding-bottom: 0; }
+  .ul-sidebar .ul-nav, .ul-sidebar .ul-ws { display: none; }
+  body.ul-nav-open .ul-sidebar .ul-nav { display: flex; padding-top: 8px; }
+  body.ul-nav-open .ul-sidebar .ul-ws { display: flex; }
+}
+
+/* ───────────────────────── Privacy switch (v1.3) ─────────────────────────
+ * For screen sharing: blurs names, emails and anything marked .ul-pv. ui.js sets html.ul-privacy (remembered per browser).
+ * <label class="ul-privacy-switch"><input type="checkbox" data-ul-privacy><span class="ul-privacy-switch__track"><span class="ul-privacy-switch__dot"></span></span>Privacy</label>
+ * Apps add their own selectors next to .ul-pv when needed (e.g. table cells). */
+.ul-privacy-switch { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; user-select: none; }
+.ul-privacy-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ul-privacy-switch__track { width: 32px; height: 18px; border-radius: var(--ul-radius-pill); background: #CFD6D2; position: relative; transition: background .15s; }
+.ul-privacy-switch__dot { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #FFFFFF; transition: left .15s; }
+.ul-privacy-switch input:checked + .ul-privacy-switch__track { background: var(--ul-green); }
+.ul-privacy-switch input:checked + .ul-privacy-switch__track .ul-privacy-switch__dot { left: 16px; }
+.ul-privacy-switch input:focus-visible + .ul-privacy-switch__track { outline: 2px solid var(--ul-green); outline-offset: 2px; }
+html.ul-privacy .ul-pv { filter: blur(6px); user-select: none; }
+
+/* ───────────────────────── Help: numbered steps (v1.3) ─────────────────────────
+ * Inside a .ul-dialog (wider: add .ul-dialog--wide). One or two tracks of steps joined by a line, each with the page it happens on.
+ * <div class="ul-steps-cols"><div class="ul-track"><h4>Staff <span class="ul-track__badge">5 steps</span></h4>
+ *   <div class="ul-tstep"><span class="ul-tstep__num">1</span><div><b>Create the account</b><span class="ul-tag">New staff</span>
+ *     <span class="ul-tstep__text">What to do, one line.</span></div></div></div></div> */
+.ul-dialog--wide { width: min(980px, calc(100vw - 32px)); }
+.ul-steps-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+@media (max-width: 760px) { .ul-steps-cols { grid-template-columns: 1fr; } }
+.ul-track h4 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 17px; color: var(--ul-ink); }
+.ul-track__badge { font-size: 13px; font-weight: 600; padding: 3px 12px; border-radius: var(--ul-radius-pill); background: var(--ul-tint); color: var(--ul-green-dark); }
+.ul-tstep { display: grid; grid-template-columns: 30px 1fr; gap: 12px; position: relative; padding-bottom: 16px; }
+.ul-tstep::before { content: ""; position: absolute; left: 14px; top: 30px; bottom: 0; width: 2px; background: var(--ul-border); }
+.ul-tstep:last-child::before { display: none; }
+.ul-tstep__num { width: 30px; height: 30px; border-radius: 50%; background: var(--ul-tint); color: var(--ul-green-dark); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.ul-tstep b { font-size: 15px; color: var(--ul-ink); }
+.ul-tstep__text { display: block; color: var(--ul-text); font-size: 14px; line-height: 1.5; margin-top: 2px; }
+.ul-tag { display: inline-block; margin-left: 6px; font-size: 12.5px; font-weight: 500; padding: 1px 9px; border: 1px solid var(--ul-border); border-radius: var(--ul-radius-pill); color: var(--ul-text); vertical-align: 1px; }
+
+/* ───────────────────────── Count cards for a dashboard (v1.3) ─────────────────────────
+ * Counts only, each card opens its page. .is-todo = needs action (red number), .is-zero = nothing to do, .is-check = something to check (dashed).
+ * <div class="ul-tiles"><button class="ul-tile is-todo"><span class="ul-tile__top"><span class="ul-tile__label">New staff waiting</span><span class="ul-tile__ico">svg</span></span>
+ *   <span class="ul-tile__num">3</span><span class="ul-tile__foot"><span class="ul-tile__hint">from the HR System</span><span class="ul-tile__go">→</span></span></button></div> */
+.ul-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+.ul-tile { display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 12px; text-align: left; cursor: pointer; border: 1px solid var(--ul-border);
+  border-radius: var(--ul-radius-lg); background: var(--ul-surface); font: inherit; color: var(--ul-ink); transition: box-shadow .15s, transform .15s; }
+.ul-tile:hover, .ul-tile:focus-visible { box-shadow: 0 10px 24px -14px rgba(15, 23, 42, .3); transform: translateY(-1px); }
+.ul-tile.is-check { border-style: dashed; }
+.ul-tile__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.ul-tile__label { font-size: 14px; font-weight: 600; }
+.ul-tile__ico { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--ul-tint); color: var(--ul-green-dark); }
+.ul-tile__num { font-size: 30px; font-weight: 700; margin-top: 6px; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ul-tile.is-todo .ul-tile__num { color: var(--ul-danger-text); }
+.ul-tile.is-todo .ul-tile__ico { background: var(--ul-danger-tint); color: var(--ul-danger-text); }
+.ul-tile.is-zero .ul-tile__num { color: var(--ul-muted); }
+.ul-tile__foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
+.ul-tile__hint { font-size: 12.5px; color: var(--ul-muted); }
+.ul-tile__go { width: 26px; height: 26px; border-radius: 50%; background: var(--ul-page); display: grid; place-items: center; flex: none; }
+.ul-tile:hover .ul-tile__go { background: var(--ul-tint); }
+.ul-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .ul-sidebar, .ul-tile, .ul-nav-sec__chev, .ul-side-toggle svg { transition: none; } }
+
+/* ───────────────────────── Floating layout (v1.3) ─────────────────────────
+ * More room for the page (like the CRM): the menu floats as a rounded white panel on the grey page, there is no white top bar,
+ * and the page title sits in the top bar instead of a big heading in the page.
+ * <body class="ul-app"><div class="ul-shell ul-shell--float"><aside class="ul-sidebar">…</aside>
+ *   <main class="ul-main"><div class="ul-topbar"><h1 class="ul-topbar__title">New students</h1><div class="ul-ws ul-ws--top">…</div><div>…</div></div>
+ *   <section class="ul-content"><p class="ul-page-note">One line about this page.</p>…</section></main></div> */
+.ul-shell--float { gap: 20px; padding: 16px 20px 16px 16px; box-sizing: border-box; background: var(--ul-page); }
+.ul-shell--float .ul-sidebar { border: 0; border-radius: 24px; box-shadow: 0 6px 24px rgba(30, 60, 45, .07); position: sticky; top: 16px; height: calc(100vh - 32px); overflow-y: auto; padding-top: 18px; gap: 14px; }
+.ul-shell--float .ul-topbar { background: var(--ul-page); border-bottom: 0; min-height: 64px; padding: 4px 4px 8px; position: sticky; top: 0; z-index: 6; }
+.ul-shell--float .ul-content { padding: 4px 4px 24px; gap: 16px; }
+.ul-topbar__title { margin: 0; min-width: 0; font-size: 22px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ul-ink); }
+.ul-page-note { margin: 0; color: var(--ul-muted); }
+@media (max-width: 980px) {
+  .ul-shell--float { padding: 0; gap: 0; }
+  .ul-shell--float .ul-sidebar { position: static; height: auto; border-radius: 0; box-shadow: 0 1px 0 var(--ul-border); }
+  .ul-shell--float .ul-topbar { position: static; padding: 8px 14px; }
+  .ul-shell--float .ul-content { padding: 4px 14px 24px; }
+}
+
+/* ───────────────────────── Stronger row hover (v1.3) ─────────────────────────
+ * ul-table--hover (1.1) is very light on white. For long lists where people pick a row, use:
+ * <table class="ul-table ul-table--hover-tint"> */
+.ul-table--hover-tint tbody tr:hover td { background: var(--ul-tint); }
