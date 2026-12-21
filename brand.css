@@ -1,5 +1,5 @@
 /*!
- * Uplands brand kit · brand.css · v1.3.0
+ * Uplands brand kit · brand.css · v1.3.1
  * The International School of Penang (Uplands)
  * Shared colours, type and components for Uplands web apps.
  * Usage: <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css">
@@ -11,6 +11,11 @@
  * v1.2.0: filled vs still-to-fill fields, folding cards, "what happens" box,
  *         numbered step cards, confirm box, search-as-you-type picker and
  *         live values. Additions only: no v1.1.0 rule changed.
+ * v1.3.0: app menu with groups, side switch, shrink to icons, phone "Menu"
+ *         button, privacy blur, wide dialog, tracker steps, dashboard tiles,
+ *         floating layout, tinted row hover. The menu needs ui.js.
+ * v1.3.1: the 1.3 menu, shrink and phone rules now apply only to pages that
+ *         use ui.js (body.ul-ui), so older apps look exactly as in 1.2.
  */
 @import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap");
 
@@ -520,8 +525,9 @@
 @media (max-width: 980px) { .ul-sidebar .ul-ws--top, .ul-ws--top { display: inline-flex; flex-wrap: wrap; } }
 
 /* ───────────────────────── Shrink to icons and phone menu (v1.3) ─────────────────────────
+ * UL.init() puts class ul-ui on <body>: these rules only apply to pages that use ui.js, so older apps keep their 1.2 look.
  * ui.js puts class ul-side-mini on <body> (remembered per browser); under 980px the menu becomes a "Menu" button (body.ul-nav-open). */
-.ul-sidebar { transition: width .18s ease; }
+body.ul-ui .ul-sidebar { transition: width .18s ease; }
 @media (min-width: 981px) {
   body.ul-side-mini .ul-sidebar { width: 76px; }
   body.ul-side-mini .ul-brand__text, body.ul-side-mini .ul-nav__label, body.ul-side-mini .ul-nav-sec, body.ul-side-mini .ul-sidebar__footer { display: none; }
@@ -535,14 +541,14 @@
   body.ul-side-mini .ul-ws { flex-direction: column; margin: 10px 8px 4px; }
 }
 @media (max-width: 980px) {
-  .ul-shell { flex-direction: column; }
-  .ul-sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--ul-border); gap: 0; padding: var(--ul-space-3) 0; }
-  .ul-side-toggle, .ul-sidebar__footer { display: none; }
-  .ul-nav-toggle { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; border: 1px solid var(--ul-border); background: none; border-radius: 10px; padding: 6px 10px; font: 500 14px var(--ul-font-sans); cursor: pointer; }
-  .ul-brand { border-bottom: 0; padding-bottom: 0; }
-  .ul-sidebar .ul-nav, .ul-sidebar .ul-ws { display: none; }
-  body.ul-nav-open .ul-sidebar .ul-nav { display: flex; padding-top: 8px; }
-  body.ul-nav-open .ul-sidebar .ul-ws { display: flex; }
+  body.ul-ui .ul-shell { flex-direction: column; }
+  body.ul-ui .ul-sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--ul-border); gap: 0; padding: var(--ul-space-3) 0; }
+  body.ul-ui .ul-side-toggle, body.ul-ui .ul-sidebar__footer { display: none; }
+  body.ul-ui .ul-nav-toggle { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; border: 1px solid var(--ul-border); background: none; border-radius: 10px; padding: 6px 10px; font: 500 14px var(--ul-font-sans); cursor: pointer; }
+  body.ul-ui .ul-brand { border-bottom: 0; padding-bottom: 0; }
+  body.ul-ui .ul-sidebar .ul-nav, body.ul-ui .ul-sidebar .ul-ws { display: none; }
+  body.ul-ui.ul-nav-open .ul-sidebar .ul-nav { display: flex; padding-top: 8px; }
+  body.ul-ui.ul-nav-open .ul-sidebar .ul-ws { display: flex; }
 }
 
 /* ───────────────────────── Privacy switch (v1.3) ─────────────────────────

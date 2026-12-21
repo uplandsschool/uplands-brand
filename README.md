@@ -4,7 +4,7 @@ Shared branding for web apps at **The International School of Penang (Uplands)**
 
 > **Uplands** · *Respect for Self. Respect for Others.*
 
-Current version: **1.3.0** (see [Changes](#changes)).
+Current version: **1.3.1** (see [Changes](#changes)).
 
 ---
 
@@ -13,7 +13,7 @@ Current version: **1.3.0** (see [Changes](#changes)).
 Add one line inside `<head>`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css?v=1.3.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css?v=1.3.1">
 ```
 
 Keep `@1` so small fixes arrive automatically. The `?v=` number makes browsers fetch a fresh copy instead of an old saved one. **When your app starts using classes or colours from a newer kit version, change the `?v=` number in your link to that version.**
@@ -32,8 +32,8 @@ The crest:
 
 | Link ends with | What you get | Use for |
 |---|---|---|
-| `@1/brand.css?v=1.3.0` | The latest **1.x** release, picked up automatically | Most sites |
-| `@1.3.0/brand.css` | Exactly version 1.3.0, never changes | Sites that must never change by surprise |
+| `@1/brand.css?v=1.3.1` | The latest **1.x** release, picked up automatically | Most sites |
+| `@1.3.1/brand.css` | Exactly version 1.3.1, never changes | Sites that must never change by surprise |
 
 A **2.0.0** release is only used by sites that switch their link to `@2`, so breaking changes never reach a site unannounced.
 
@@ -147,10 +147,10 @@ Use `role="alert"` on a notice only for errors the person must act on; use `role
 
 ### App menu and behaviour script *(1.3)*
 
-For apps with a side menu like the Account Management portal: groups that fold, red counts, shrink to icons, a phone "Menu" button, a two-sided switch (e.g. Staff | Students), a Privacy switch and dashboard count cards. Add the script once at the end of `<body>`:
+For apps with a side menu with groups: groups that fold, red counts, shrink to icons, a phone "Menu" button, a two-sided switch (e.g. Staff | Students), a Privacy switch and dashboard count cards. Add the script once at the end of `<body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/ui.js?v=1.3.0"></script>
+<script src="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/ui.js?v=1.3.1"></script>
 <script>UL.init({ app: 'myapp' }); UL.setActive('home'); UL.setCounts({ applied: 3 });</script>
 ```
 
@@ -164,9 +164,11 @@ For apps with a side menu like the Account Management portal: groups that fold, 
 | `ul-privacy-switch` | Privacy on/off (`data-ul-privacy`); blurs `.ul-pv` |
 | `ul-dialog--wide`, `ul-steps-cols`, `ul-track`, `ul-tstep`, `ul-tag` | Help panel: numbered steps with the page they happen on |
 | `ul-tiles`, `ul-tile` (`is-todo`, `is-zero`, `is-check`) | Dashboard count cards |
-| `ul-shell--float`, `ul-topbar__title`, `ul-page-note` | Floating layout like the CRM: rounded menu panel on the grey page, no white top bar, page title in the top bar, one-line page note |
+| `ul-shell--float`, `ul-topbar__title`, `ul-page-note` | Floating layout: rounded menu panel on the grey page, no white top bar, page title in the top bar, one-line page note |
 | `ul-table--hover-tint` | Clearer row hover for long lists (1.1's `ul-table--hover` is very light) |
 | `ul-sr-only` | Text for screen readers only |
+
+`UL.init()` adds the class `ul-ui` to `<body>`. The 1.3 menu, shrink and phone rules only apply to pages with that class, so apps without ui.js are not affected.
 
 ui.js keeps only menu shrink, side and privacy on/off in the browser (localStorage). No personal data, no network calls.
 
@@ -202,9 +204,17 @@ Why the `?v=` number matters: browsers keep their own copy of brand.css for up t
 
 ## Changes
 
+### 1.3.1 (December 2026)
+
+Fix: in 1.3.0 some phone rules (under 980px) also applied to older apps, so their side menu disappeared on phones. These rules now apply only to pages that use ui.js (`body.ul-ui`), so older apps look exactly as in 1.2.
+
+- `UL.init()` adds `ul-ui` to `<body>`.
+- ui.js ignores a saved side whose switch button no longer exists.
+- 1.3 notes added to the `brand.css` header.
+
 ### 1.3.0 (December 2026)
 
-Additions only; no 1.2.0 rule changed, so existing pages look exactly the same. Taken from the Account Management portal (Dec 2026).
+Additions only; no 1.2.0 rule was edited. (From 1.3.1 the phone menu rules only apply to pages that use ui.js.)
 
 - New `ui.js`: menu folding, shrink to icons, phone menu, two-sided switch, privacy switch, counts.
 - Menu: `ul-side-top`, `ul-side-toggle`, `ul-nav-toggle`, `ul-icon-btn`, `ul-nav--soft`, `ul-nav__ico`, `ul-nav__label`, `ul-nav__count`, `ul-nav-sec`, `ul-nav-items`.

@@ -1,6 +1,6 @@
-/* Uplands brand kit ui.js (v1.3) — behaviour for the v1.3 menu, workspace switch and privacy switch in brand.css.
+/* Uplands brand kit ui.js (v1.3.1) — behaviour for the v1.3 menu, workspace switch and privacy switch in brand.css.
  * Load once at the end of <body>:
- *   <script src="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/ui.js?v=1.3.0"></script>
+ *   <script src="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/ui.js?v=1.3.1"></script>
  *   <script>UL.init({ app: 'myapp' });</script>   // app = short key so each app remembers its own settings
  * Then, whenever the page changes: UL.setActive(id)   (id = the data-ul-view of the menu item)
  * Counts:  UL.setCounts({ staff: 3, 'st-new': 5 })     (menu items with data-ul-count="key", groups and switch buttons add up their items)
@@ -75,6 +75,7 @@
   UL.init = function (opts) {
     opts = opts || {};
     KEY = 'ul.' + (opts.app || 'app');
+    document.body.classList.add('ul-ui');   // turns on the 1.3 menu rules in brand.css; apps without ui.js are left alone
     setPrivacy(store.get('privacy') === '1');
     if (store.get('mini') === '1') document.body.classList.add('ul-side-mini');
     document.addEventListener('click', function (ev) {
@@ -95,7 +96,10 @@
     });
     document.addEventListener('change', function (ev) { if (ev.target.hasAttribute && ev.target.hasAttribute('data-ul-privacy')) setPrivacy(ev.target.checked); });
     var first = $$('[data-ul-wsbtn]')[0];
-    if (first) UL.setWs(store.get('ws') || opts.ws || first.getAttribute('data-ul-wsbtn'));
+    if (first) {
+      var has = function (w) { return w && document.querySelector('[data-ul-wsbtn="' + w + '"]'); }, saved = store.get('ws');
+      UL.setWs(has(saved) ? saved : has(opts.ws) ? opts.ws : first.getAttribute('data-ul-wsbtn'));   // ignore a saved side whose button no longer exists
+    }
     if (opts.view) UL.setActive(opts.view);
   };
 })();
