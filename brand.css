@@ -1,5 +1,5 @@
 /*!
- * Uplands brand kit · brand.css · v1.3.1
+ * Uplands brand kit · brand.css · v1.4.0
  * The International School of Penang (Uplands)
  * Shared colours, type and components for Uplands web apps.
  * Usage: <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css">
@@ -16,6 +16,8 @@
  *         floating layout, tinted row hover. The menu needs ui.js.
  * v1.3.1: the 1.3 menu, shrink and phone rules now apply only to pages that
  *         use ui.js (body.ul-ui), so older apps look exactly as in 1.2.
+ * v1.4.0: "You don't have access" page (ul-noaccess) with the smiley image
+ *         (logo/uplands-smiley.png). Additions only: no 1.3.1 rule changed.
  */
 @import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500&display=swap");
 
@@ -628,3 +630,25 @@ html.ul-privacy .ul-pv { filter: blur(6px); user-select: none; }
  * ul-table--hover (1.1) is very light on white. For long lists where people pick a row, use:
  * <table class="ul-table ul-table--hover-tint"> */
 .ul-table--hover-tint tbody tr:hover td { background: var(--ul-tint); }
+
+/* ═════════════════════════ v1.4 additions ═════════════════════════
+ * Additions only: no 1.0–1.3.1 rule is changed. */
+
+/* ───────────────────────── "You don't have access" page (v1.4) ─────────────────────────
+ * One look for every Uplands app. The app's SERVER decides who sees this page (in doGet), and sends none of the
+ * app's own page or data to that person. The kit only gives the look. Full sample in the README.
+ * <body class="ul-app"><main class="ul-noaccess">
+ *   <div class="ul-brand">crest + "Uplands" + app name</div>
+ *   <div class="ul-card ul-noaccess__card"><img class="ul-noaccess__smiley" src="…/logo/uplands-smiley.png" alt="" width="96" height="72">
+ *     <h2>You don't have access to APP NAME</h2><p>…</p></div>
+ *   <footer class="ul-footer">…</footer></main></body> */
+.ul-noaccess { font-family: var(--ul-font-sans); padding: 32px 20px; max-width: 560px; margin: 0 auto; color: var(--ul-ink); line-height: 1.5; }
+.ul-noaccess .ul-brand { gap: 10px; margin: 0 0 24px; padding: 0 0 16px; border-bottom: 1px solid var(--ul-border); }
+.ul-noaccess .ul-brand__crest { width: 35px; }
+.ul-noaccess__card { padding: 24px; }
+.ul-noaccess__smiley { display: block; width: 96px; height: 72px; }
+.ul-noaccess__card h2 { margin: 12px 0 10px; }
+.ul-noaccess__card p { margin: 0 0 10px; color: var(--ul-text); }
+.ul-noaccess__card p:last-child { margin: 0; }
+.ul-noaccess__card a { color: var(--ul-green); }
+.ul-noaccess .ul-footer { margin-top: 24px; }

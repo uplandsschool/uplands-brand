@@ -4,7 +4,7 @@ Shared branding for web apps at **The International School of Penang (Uplands)**
 
 > **Uplands** · *Respect for Self. Respect for Others.*
 
-Current version: **1.3.1** (see [Changes](#changes)).
+Current version: **1.4.0** (see [Changes](#changes)).
 
 ---
 
@@ -13,7 +13,7 @@ Current version: **1.3.1** (see [Changes](#changes)).
 Add one line inside `<head>`:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css?v=1.3.1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css?v=1.4.0">
 ```
 
 Keep `@1` so small fixes arrive automatically. The `?v=` number makes browsers fetch a fresh copy instead of an old saved one. **When your app starts using classes or colours from a newer kit version, change the `?v=` number in your link to that version.**
@@ -32,8 +32,8 @@ The crest:
 
 | Link ends with | What you get | Use for |
 |---|---|---|
-| `@1/brand.css?v=1.3.1` | The latest **1.x** release, picked up automatically | Most sites |
-| `@1.3.1/brand.css` | Exactly version 1.3.1, never changes | Sites that must never change by surprise |
+| `@1/brand.css?v=1.4.0` | The latest **1.x** release, picked up automatically | Most sites |
+| `@1.4.0/brand.css` | Exactly version 1.4.0, never changes | Sites that must never change by surprise |
 
 A **2.0.0** release is only used by sites that switch their link to `@2`, so breaking changes never reach a site unannounced.
 
@@ -172,9 +172,59 @@ For apps with a side menu with groups: groups that fold, red counts, shrink to i
 
 ui.js keeps only menu shrink, side and privacy on/off in the browser (localStorage). No personal data, no network calls.
 
+### "You don't have access" page *(1.4)*
+
+The same friendly page for every Uplands app, shown to someone signed in who isn't allowed in.
+
+**Important:** the app's **server** decides who sees this page (for example in `doGet()` in Apps Script), and sends none of the app's own page or data to that person. The kit only gives the look.
+
+| Class | What it is |
+|---|---|
+| `ul-noaccess` | The whole page: narrow, centred column |
+| `ul-noaccess__card` | The white card (use with `ul-card`) |
+| `ul-noaccess__smiley` | The smiley image, `logo/uplands-smiley.png` (192 x 144, shown at 96 x 72) |
+
+Copy this and replace the three placeholders: `APP NAME`, `SIGNED-IN EMAIL` and `SUPPORT EMAIL`. Put the email address through your app's HTML escape function before you insert it.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/brand.css?v=1.4.0">
+</head>
+<body class="ul-app">
+  <main class="ul-noaccess">
+    <div class="ul-brand">
+      <img class="ul-brand__crest" src="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/logo/uplands-crest-128.png" alt="Uplands School crest">
+      <div class="ul-brand__text">
+        <span class="ul-brand__name">Uplands</span>
+        <span class="ul-brand__subtitle">APP NAME</span>
+      </div>
+    </div>
+    <div class="ul-card ul-noaccess__card">
+      <img class="ul-noaccess__smiley" src="https://cdn.jsdelivr.net/gh/uplandsschool/uplands-brand@1/logo/uplands-smiley.png" alt="" width="96" height="72">
+      <h2>You don't have access to APP NAME</h2>
+      <p>You're signed in as <strong>SIGNED-IN EMAIL</strong>. Ask the Technology Unit to add you. Email <a href="mailto:SUPPORT EMAIL?subject=Access%20request%3A%20APP%20NAME" target="_top">SUPPORT EMAIL</a> with your name and role.</p>
+      <p>Signed in with the wrong account? Switch to your Uplands account and reload this page.</p>
+    </div>
+    <footer class="ul-footer">
+      <span>The International School of Penang (Uplands)</span>
+      <span class="ul-motto">Respect for Self. Respect for Others.</span>
+    </footer>
+  </main>
+</body>
+</html>
+```
+
+If the account can't be detected, replace the first sentence with: "Your Uplands account couldn't be detected."
+
 ## Crest and wording
 
 - Files: `logo/uplands-crest.png` (full size), `uplands-crest-256.png` and `uplands-crest-128.png` (solid green, crisp at small sizes).
+- `logo/uplands-smiley.png`: the smiley for the "You don't have access" page (1.4).
 - Use the **128** file for headers (shown at about 36–44 px tall) and the **256** file for larger placements.
 - Don't stretch, recolour, rotate or add effects to the crest. Keep clear space around it of at least a quarter of its width.
 - School name: **Uplands**. Full name: **The International School of Penang (Uplands)**. Motto: **Respect for Self. Respect for Others.**
@@ -203,6 +253,18 @@ Why the `?v=` number matters: browsers keep their own copy of brand.css for up t
 - Keep changes in `brand.css` backwards-compatible within a major version (1.x).
 
 ## Changes
+
+### 1.4.0 (December 2026)
+
+Adds the "You don't have access" page that the Student Hub and the CRM already use, so every app can share one copy.
+
+- New image: `logo/uplands-smiley.png`.
+- New classes: `ul-noaccess`, `ul-noaccess__card`, `ul-noaccess__smiley`.
+- A copyable sample page in this README, with placeholders for the app name, the signed-in account and the support email.
+
+Additions only; no 1.3.1 rule was edited. Apps that don't use the new classes look exactly the same.
+
+- Release: purge `brand.css` and `logo/uplands-smiley.png`.
 
 ### 1.3.1 (December 2026)
 
